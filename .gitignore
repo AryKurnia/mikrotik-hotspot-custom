@@ -1,0 +1,10 @@
+# Konfigurasi produksi lokal (salin dari js/config.example.js)
+js/config.js
+
+# Output build siap upload ke MikroTik
+dist/
+
+# Gambar QRIS produksi (jangan commit ke repo publik)
+img/qris-ary-dev.png
+img/qris-ary-dev-original.png
+img/qris-private*

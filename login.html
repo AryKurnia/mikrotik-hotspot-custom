@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta http-equiv="pragma" content="no-cache" />
     <meta http-equiv="expires" content="-1" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Internet hotspot - Log in</title>
+    <title>Ikhwan.Net — Login Hotspot</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -19,10 +19,6 @@
 
 -->
 
-    <!-- <div class="navbar">
-        <a href="#VOUCHER">VOUCHER</a>
-    </div> -->
-
     <section id="LOGIN">
         $(if chap-id)
         <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
@@ -31,7 +27,7 @@
             <input type="hidden" name="dst" value="$(link-orig)" />
             <input type="hidden" name="popup" value="true" />
         </form>
-    
+
         <script src="/md5.js"></script>
         <script>
             function doLogin() {
@@ -40,191 +36,150 @@
                 document.sendin.submit();
                 return false;
             }
-
         </script>
         $(endif)
-        <div class="ie-fixMinHeight">
-            <div class="main">
-                <div class="wrap animated fadeIn">
-                    <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()"
-                        $(endif)>
-                        <input type="hidden" name="dst" value="$(link-orig)" />
-                        <input type="hidden" name="popup" value="true" />
-                        <img class="logo" data-name="Layer 1" src="img/logo.svg" alt="Logo" viewBox="0 0 174 42">
-    
-    
-                        <p class="info $(if error)alert$(endif)">
-                            $(if error == "")Loginki pake voucher ta kalau mauki dapat akses internet. $(if trial == 'yes')<br />Atau mauki coba-coba dulu? <a
-                                href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">click
-                                disiniki</a>.$(endif)
-                            Scroll kebawahki lihat pilihan <a href="#VOUCHER">voucher</a>.
-                            $(endif)
-    
-                            $(if error)$(error)$(endif)
-                        </p>
-                        <label>
-                            <img class="ico" src="img/user.svg" alt="#" />
-                            <input name="username" type="text" value="$(username)" placeholder="Username" />
-                        </label>
-    
-                        <label>
-                            <img class="ico" src="img/password.svg" alt="#" />
-                            <input name="password" type="password" placeholder="Password" />
-                        </label>
-    
-                        <input type="submit" value="Connect" />
-    
-                    </form>
-                    <p class="info bt">Powered by <a href="http://arykurnia.my.id" target="_blank"
-                            rel="noopener noreferrer">Ary Kurnia</a></p>
-    
+
+        <div class="wrap animated fadeIn">
+            <div class="brand-logo">
+                <img class="brand-emblem brand-emblem--on-dark" src="img/emblem-white.png" alt="Logo Ikhwan.Net" width="40" height="48">
+                <img class="brand-emblem brand-emblem--on-light" src="img/emblem-dark.png" alt="Logo Ikhwan.Net" width="40" height="48">
+                <div class="brand-text">
+                    <span class="brand-name">Ikhwan.Net</span>
+                    <span class="brand-tagline">Jembatan Digital untuk Semua</span>
                 </div>
             </div>
-        </div>
-    
-        <!-- Scroll indicator: klik untuk langsung ke bagian voucher -->
-         <div>
-            <a href="#VOUCHER" class="scroll-indicator" aria-label="Scroll to voucher">
+
+            <div class="value-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-value-pill-text">WiFi Hotspot Voucher</span>
+            </div>
+
+            <form name="login" class="form-login $(if error)has-error$(endif)" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
+                <input type="hidden" name="dst" value="$(link-orig)" />
+                <input type="hidden" name="popup" value="true" />
+
+                <p class="info $(if error)alert$(endif)">
+                    $(if error == "")Loginki pake voucher ta kalau mauki dapat akses internet. $(if trial == 'yes')<br />Atau mauki coba-coba dulu? <a
+                        href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">click
+                        disiniki</a>.$(endif)
+                    $(endif)
+
+                    $(if error)$(error)$(endif)
+                </p>
+
+                <label class="field">
+                    <img class="field-ico" src="img/user.svg" alt="" aria-hidden="true" />
+                    <input name="username" type="text" value="$(username)" placeholder="Username / No WA" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" />
+                </label>
+
+                <label class="field field--password" id="field-password">
+                    <img class="field-ico" src="img/password.svg" alt="" aria-hidden="true" />
+                    <input id="input-password" name="password" type="password" placeholder="Password" autocomplete="current-password" />
+                    <button type="button" class="field-toggle-pw" id="toggle-password" aria-label="Tampilkan password" aria-pressed="false">
+                        <svg class="ico-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>
+                        <svg class="ico-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.81 2.81 1.39 4.22l3.18 3.18C2.92 8.7 1.67 10.26 1 12c1.73 3.89 6 7 11 7 1.78 0 3.47-.4 4.98-1.12l2.8 2.8 1.41-1.41L2.81 2.81zM12 17c-2.76 0-5-2.24-5-5 0-.89.24-1.72.65-2.44l1.52 1.52A2.96 2.96 0 0 0 9 12c0 1.66 1.34 3 3 3 .34 0 .66-.06.92-.17l1.52 1.52c-.72.41-1.55.65-2.44.65zm0-10c2.76 0 5 2.24 5 5 0 .64-.13 1.25-.35 1.81l2.92 2.92C21.08 15.3 22.33 13.74 23 12c-1.73-3.89-6-7-11-7-1.4 0-2.73.25-3.96.7l2.15 2.15C10.75 7.13 11.36 7 12 7z"/></svg>
+                    </button>
+                </label>
+
+                <input type="submit" value="Connect" />
+            </form>
+
+            <a href="#PAKET" class="btn-secondary">
+                <span>Belum punya voucher? Lihat Daftar Harga</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
                 </svg>
-            </a>   
-         </div>      
-    </section>
+            </a>
 
-    <section id="VOUCHER">
-        <h2>Paket Santuy</h2>
-        
-        <table class="voucher-table">
-            <thead>
-                <tr>
-                    <th>Paket</th>
-                    <th>Kecepatan</th>
-                    <th>Kuota</th>
-                    <th>Harga</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>24 Jam</td>
-                    <td>3 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>Rp 5.000</td>
-                </tr>
-                <tr>
-                    <td>3 Hari</td>
-                    <td>3 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>Rp 10.000</td>
-                </tr>
-                <tr>
-                    <td>7 Hari</td>
-                    <td>3 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>Rp 20.000</td>
-                </tr>
-                <tr>
-                    <td>30 Hari</td>
-                    <td>3 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>Rp 50.000</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <h2>Paket Ngebut</h2>
-        
-        <table class="voucher-table">
-            <thead>
-                <tr>
-                    <th>Paket</th>
-                    <th>Kecepatan</th>
-                    <th>Kuota</th>
-                    <th>Harga</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>24 Jam</td>
-                    <td>6 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>Rp 8.000</td>
-                </tr>
-                <tr>
-                    <td>3 Hari</td>
-                    <td>6 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>Rp 15.000</td>
-                </tr>
-                <tr>
-                    <td>7 Hari</td>
-                    <td>6 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>Rp 35.000</td>
-                </tr>
-                <tr>
-                    <td>30 Hari</td>
-                    <td>6 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>Rp 90.000</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <h2>Instalasi Langganan WIFI</h2>
-        <p class="info">Biaya instalasi Rp 150.000</p>
-        <table class="voucher-table">
-            <thead>
-                <tr>
-                    <th>Kecepatan</th>
-                    <th>Kuota</th>
-                    <th>Koneksi Maksimal</th>
-                    <th>Masa Aktif</th>
-                    <th>Harga</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>4 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>4 Perangkat</td>
-                    <td>1 Bulan</td>
-                    <td>Rp 100.000</td>
-                </tr>
-                <tr>
-                    <td>5 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>5 Perangkat</td>
-                    <td>1 Bulan</td>
-                    <td>Rp 125.000</td>
-                </tr>
-                <tr>
-                    <td>6 Mbps</td>
-                    <td>Tidak terbatas</td>
-                    <td>6 Perangkat</td>
-                    <td>1 Bulan</td>
-                    <td>Rp 150.000</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-    <footer>
-        <div class="info">
-            <p >
-                <a href="https://wa.me/6285000000000" class="btn-buy" target="_blank">Beli via WA</a>
-            </p>
-            <p>
-                <a href="https://wa.me/6281123456789" class="btn-buy" target="_blank">081123456789 Adam</a>
-            </p>
-            <p>
-                <a href="https://wa.me/6285123456789" class="btn-buy" target="_blank">085123456789 Lorem</a>
-            </p>
+            <p class="bt">Powered by <a href="https://arykurnia.my.id" target="_blank" rel="noopener noreferrer">Ary Kurnia</a></p>
         </div>
+    </section>
 
-        <p class="info pay">DANA 085000000000 AN HASFIATI</p>
-        <p class="info pay">BRI 123456789098234 AN HASFIATI</p>
-        <p class="info bt">Powered by <a href="http://arykurnia.my.id" target="_blank" rel="noopener noreferrer">Ary Kurnia</a></p>
+    <section id="PAKET">
+        <div class="paket-inner">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <p class="paket-eyebrow">DAFTAR PAKET VOUCHER</p>
+
+            <div class="quick-guide" aria-label="Cara beli voucher">
+                <div class="guide-step">
+                    <span class="step-num">1</span>
+                    <span class="step-label">Pilih Paket</span>
+                </div>
+                <span class="step-sep" aria-hidden="true">›</span>
+                <div class="guide-step">
+                    <span class="step-num">2</span>
+                    <span class="step-label">Bayar &amp; Chat WA</span>
+                </div>
+                <span class="step-sep" aria-hidden="true">›</span>
+                <div class="guide-step">
+                    <span class="step-num">3</span>
+                    <span class="step-label">Login Voucher</span>
+                </div>
+            </div>
+
+            <div id="voucher-tiers" class="tiers-grid"></div>
+
+            <div id="SUBSCRIPTION">
+                <h2 id="subscription-title">Instalasi Langganan WIFI</h2>
+                <p id="subscription-fee-pill" class="install-fee-pill">Biaya Instalasi</p>
+                <div id="subscription-list" class="subscription-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="PEMBAYARAN">
+        <div class="payment-inner">
+            <h2 class="payment-title">Metode Pembayaran</h2>
+            <p class="payment-subtitle payment-subtitle--mobile">Bayar lewat QRIS atau transfer, lalu konfirmasi WA admin untuk terima username &amp; password</p>
+            <p class="payment-subtitle payment-subtitle--desktop">Bayar lewat QRIS atau transfer, lalu konfirmasi ke WA admin untuk mendapatkan username &amp; password</p>
+
+            <div id="payment-layout" class="payment-layout">
+                <div id="qris-container"></div>
+
+                <div class="transfer-col">
+                    <div class="payment-divider">atau Transfer Bank &amp; E-Wallet</div>
+                    <p class="transfer-col-title">Transfer Bank &amp; E-Wallet</p>
+
+                    <div id="transfer-list" class="transfer-list"></div>
+
+                    <p class="desktop-payment-tip">Semua metode pembayaran memerlukan konfirmasi bukti bayar ke WA admin di bawah untuk mendapatkan username &amp; password voucher.</p>
+                </div>
+            </div>
+
+            <div class="contacts-section">
+                <h3 class="contacts-title">Konfirmasi &amp; Beli Voucher via WhatsApp</h3>
+                <p class="contacts-caption">Salin nomor jika belum terhubung internet, atau tap Chat WA</p>
+
+                <div id="selected-package-banner" class="selected-package-banner" hidden></div>
+
+                <div id="admins-list" class="admins-grid"></div>
+            </div>
+
+            <p class="bt">Powered by <a href="https://arykurnia.my.id" target="_blank" rel="noopener noreferrer">Ary Kurnia</a></p>
+        </div>
     </footer>
+
+    <div id="qris-modal" class="qris-modal" role="dialog" aria-modal="true" aria-labelledby="qris-modal-title" hidden>
+        <div class="qris-modal-backdrop" data-qris-close></div>
+        <div class="qris-modal-dialog">
+            <div class="qris-modal-header">
+                <span id="qris-modal-title" class="qris-modal-title">QRIS</span>
+                <button type="button" class="qris-modal-close" aria-label="Tutup tampilan QRIS" data-qris-close>&times;</button>
+            </div>
+            <img id="qris-modal-img" src="img/qris-example.svg" alt="QRIS" class="qris-modal-img">
+            <div class="qris-modal-footer">
+                <a id="qris-modal-download" href="img/qris-example.svg" download="qris-example.svg" class="btn-download-qris">
+                    <img src="img/download.svg" alt="" aria-hidden="true">
+                    <span id="qris-modal-download-text">Unduh QRIS</span>
+                </a>
+                <button type="button" class="qris-modal-close-btn" data-qris-close>Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/errorMap.js"></script>
+    <script src="js/script.js"></script>
 </body>
 
 </html>

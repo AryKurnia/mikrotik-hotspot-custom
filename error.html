@@ -1,23 +1,35 @@
-<html>
+<!doctype html>
+<html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="pragma" content="no-cache">
     <meta http-equiv="expires" content="-1">
-    <title>Internet hotspot - Error</title>
+    <title>Ikhwan.Net — Error</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <div class="ie-fixMinHeight">
-        <div class="main">
-            <div class="wrap">
-                <h1>Hotspot error: $(error)</h1>
-                <p class="info">Log in page: <a href="$(link-login)">$(link-login)</a></p>
+    <div class="page-center">
+        <div class="wrap wrap--card animated fadeIn">
+            <div class="brand-logo">
+                <img class="brand-emblem brand-emblem--on-dark" src="img/emblem-white.png" alt="Logo Ikhwan.Net" width="40" height="48">
+                <img class="brand-emblem brand-emblem--on-light" src="img/emblem-dark.png" alt="Logo Ikhwan.Net" width="40" height="48">
+                <div class="brand-text">
+                    <span class="brand-name">Ikhwan.Net</span>
+                    <span class="brand-tagline">Jembatan Digital untuk Semua</span>
+                </div>
             </div>
+
+            <h1>Hotspot error</h1>
+            <p class="info alert">$(error)</p>
+            <p class="error-link">Log in page: <a href="$(link-login)">$(link-login)</a></p>
+            <a href="$(link-login)" class="btn-primary">Kembali ke Login</a>
         </div>
     </div>
+
+    <script src="js/errorMap.js"></script>
 </body>
 
 </html>
