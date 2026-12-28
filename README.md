@@ -16,7 +16,7 @@ Template halaman login hotspot MikroTik RouterOS modern, responsif, ringan di HP
 - **Ringan di HP Low-End**: animasi mesh background *GPU-only* (`transform: translate3d`), *staggered fade-in* tanpa glitch, dan dukungan `prefers-reduced-motion`.
 - **3 Tema Bawaan**: Mesh Gradient (default), Lite (`body.lite`), dan Dark (`body.dark`).
 - **Konfigurasi Terpisah (`js/config.js`)**: aman untuk dipublikasikan ke GitHub. Mendukung mode login **`userpass`** maupun **`voucher`** (1 kode voucher).
-- **UX Ramah Mobile**: `autocapitalize="off"` pada username, tombol tampil/sembunyikan password, banner paket terpilih + *pre-fill* pesan WA, QRIS zoom & unduh, serta tombol **Salin** HTTP-safe.
+- **UX Ramah Mobile**: `autocapitalize="off"` pada username, tombol tampil/sembunyikan password, banner paket terpilih + *pre-fill* pesan WA, tampilan matriks QRIS bersih + header QRIS/GPN, modal zoom high-contrast & unduh poster resmi, serta tombol **Salin** HTTP-safe.
 - **Terjemahan Error Lokal**: [js/errorMap.js](./js/errorMap.js) menerjemahkan pesan error bawaan MikroTik (`errors.txt`) ke Bahasa Indonesia.
 
 ## Struktur Folder
@@ -29,7 +29,7 @@ Template halaman login hotspot MikroTik RouterOS modern, responsif, ringan di HP
 │   ├── config.js           # Konfigurasi produksi lokal (.gitignore)
 │   ├── errorMap.js         # Terjemahan pesan error MikroTik
 │   └── script.js           # Render dinamis, QRIS modal, copy HTTP-safe
-├── img/                    # Emblem, ikon, qris-example.svg & QRIS lokal
+├── img/                    # Emblem, ikon, logo QRIS/GPN, qris-example.svg & QRIS lokal
 └── pack.sh / pack.bat      # Builder folder dist/ siap upload ke MikroTik (lintas OS)
 ```
 
@@ -52,9 +52,9 @@ Data sensitif (nomor rekening, WhatsApp admin, harga asli, dan file QRIS asli) *
    - `paket.voucherTiers` & `paket.subscription` — daftar paket voucher dan langganan bulanan.
    - `payment.transfers` — kanal transfer, nomor rekening, dan nama pemilik.
    - `contacts.admins` — nomor dan tautan `https://wa.me/...` admin.
-   - `payment.qris` — path gambar QRIS (`thumbnailImage` & `fullImage`), nama merchant, dan NMID (`enabled: false` untuk menonaktifkan sementara).
-3. **Tambahkan gambar QRIS asli Anda** ke folder `img/` (mis. `img/qris-private.png` dan `img/qris-private-original.png`), lalu sesuaikan path di `js/config.js`.
-   - `js/config.js`, `dist/`, dan `img/qris-private*` otomatis diabaikan oleh `.gitignore`.
+   - `payment.qris` — path matriks QR bersih (`displayMatrixImage`), poster unduhan (`fullImage`), logo (`qrisLogoImage`, `gpnLogoImage`), nama merchant, NMID, dan copy modal (`enabled: false` untuk menonaktifkan sementara).
+3. **Tambahkan gambar QRIS asli Anda** ke folder `img/` (mis. `img/qris-matrix.png` untuk tampilan di layar dan `img/qris-ary-dev.png` / `img/qris-private.png` untuk poster unduhan), lalu sesuaikan path di `js/config.js`.
+   - `js/config.js`, `dist/`, `img/qris-matrix.png`, `img/qris-ary-dev*`, dan `img/qris-private*` otomatis diabaikan oleh `.gitignore`.
 
 ## Mengganti Tema
 

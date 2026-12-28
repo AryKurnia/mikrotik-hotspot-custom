@@ -59,7 +59,7 @@
                 <input type="hidden" name="popup" value="true" />
 
                 <p class="info $(if error)alert$(endif)">
-                    $(if error == "")Loginki pake voucher ta kalau mauki dapat akses internet. $(if trial == 'yes')<br />Atau mauki coba-coba dulu? <a
+                    $(if error == "")Masukkan kode voucher untuk akses internet.$(if trial == 'yes')<br />Atau mauki coba-coba dulu? <a
                         href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">click
                         disiniki</a>.$(endif)
                     $(endif)
@@ -159,22 +159,34 @@
         </div>
     </footer>
 
-    <div id="qris-modal" class="qris-modal" role="dialog" aria-modal="true" aria-labelledby="qris-modal-title" hidden>
+    <div id="qris-modal" class="qris-modal" role="dialog" aria-modal="true" aria-labelledby="qris-modal-merchant" hidden>
         <div class="qris-modal-backdrop" data-qris-close></div>
         <div class="qris-modal-dialog">
             <div class="qris-modal-header">
-                <span id="qris-modal-title" class="qris-modal-title">QRIS</span>
-                <button type="button" class="qris-modal-close" aria-label="Tutup tampilan QRIS" data-qris-close>&times;</button>
+                <span id="qris-modal-badge" class="qris-modal-badge">QRIS · IKHWAN.NET</span>
+                <button type="button" class="qris-modal-close" aria-label="Tutup tampilan QRIS" data-qris-close>
+                    <img src="img/close.svg" alt="" width="16" height="16" aria-hidden="true">
+                </button>
             </div>
-            <img id="qris-modal-img" src="img/qris-example.svg" alt="QRIS" class="qris-modal-img">
-            <div class="qris-modal-footer">
-                <a id="qris-modal-download" href="img/qris-example.svg" download="qris-example.svg" class="btn-download-qris">
-                    <img src="img/download.svg" alt="" aria-hidden="true">
-                    <span id="qris-modal-download-text">Unduh QRIS</span>
-                </a>
-                <button type="button" class="qris-modal-close-btn" data-qris-close>Tutup</button>
+            <div class="qris-modal-frame">
+                <div class="qris-modal-brand-header">
+                    <img id="qris-modal-logo-qris" class="qris-modal-logo-qris" src="img/logo-qris.png" alt="QRIS — QR Code Standar Pembayaran Nasional" width="166" height="28">
+                    <img id="qris-modal-logo-gpn" class="qris-modal-logo-gpn" src="img/logo-gpn.png" alt="GPN" width="26" height="32">
+                </div>
+                <div class="qris-header-divider" aria-hidden="true"></div>
+                <img id="qris-modal-img" src="img/qris-example.svg" alt="QRIS" width="280" height="280" class="qris-modal-img">
             </div>
+            <div class="qris-modal-meta">
+                <p id="qris-modal-merchant" class="qris-modal-merchant">QRIS</p>
+                <p id="qris-modal-nmid" class="qris-modal-nmid"></p>
+                <p id="qris-modal-note" class="qris-modal-note">Scan via semua E-Wallet &amp; Mobile Banking, lalu kirim bukti bayar ke WA admin.</p>
+            </div>
+            <a id="qris-modal-download" href="img/qris-example.svg" download="qris-example.svg" class="btn-download-qris btn-download-qris--modal">
+                <img src="img/download.svg" alt="" width="16" height="16" aria-hidden="true">
+                <span id="qris-modal-download-text">Unduh Poster QRIS</span>
+            </a>
         </div>
+        <p id="qris-modal-dismiss" class="qris-modal-dismiss" data-qris-close>Ketuk di luar kartu atau ikon &times; untuk menutup</p>
     </div>
 
     <script src="js/config.js"></script>

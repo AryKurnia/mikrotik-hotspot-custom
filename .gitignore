@@ -5,6 +5,7 @@ js/config.js
 dist/
 
 # Gambar QRIS produksi (jangan commit ke repo publik)
+img/qris-matrix.png
 img/qris-ary-dev.png
 img/qris-ary-dev-original.png
 img/qris-private*

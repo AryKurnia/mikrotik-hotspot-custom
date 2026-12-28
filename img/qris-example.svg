@@ -1,53 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" role="img" aria-label="Contoh QRIS Placeholder">
-  <rect width="360" height="360" rx="16" fill="#FFFFFF"/>
-  <rect x="14" y="14" width="332" height="332" rx="12" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6"/>
-
-  <!-- Top-left finder -->
-  <rect x="34" y="34" width="68" height="68" rx="8" fill="#1E293B"/>
-  <rect x="44" y="44" width="48" height="48" rx="4" fill="#FFFFFF"/>
-  <rect x="54" y="54" width="28" height="28" rx="3" fill="#1E293B"/>
-
-  <!-- Top-right finder -->
-  <rect x="258" y="34" width="68" height="68" rx="8" fill="#1E293B"/>
-  <rect x="268" y="44" width="48" height="48" rx="4" fill="#FFFFFF"/>
-  <rect x="278" y="54" width="28" height="28" rx="3" fill="#1E293B"/>
-
-  <!-- Bottom-left finder -->
-  <rect x="34" y="258" width="68" height="68" rx="8" fill="#1E293B"/>
-  <rect x="44" y="268" width="48" height="48" rx="4" fill="#FFFFFF"/>
-  <rect x="54" y="278" width="28" height="28" rx="3" fill="#1E293B"/>
-
-  <!-- Decorative QR blocks -->
-  <g fill="#E2E8F0">
-    <rect x="122" y="38" width="18" height="18" rx="3"/>
-    <rect x="150" y="38" width="18" height="18" rx="3"/>
-    <rect x="194" y="38" width="18" height="18" rx="3"/>
-    <rect x="222" y="38" width="18" height="18" rx="3"/>
-    <rect x="136" y="68" width="18" height="18" rx="3"/>
-    <rect x="180" y="68" width="18" height="18" rx="3"/>
-    <rect x="208" y="68" width="18" height="18" rx="3"/>
-    <rect x="38" y="122" width="18" height="18" rx="3"/>
-    <rect x="68" y="122" width="18" height="18" rx="3"/>
-    <rect x="38" y="218" width="18" height="18" rx="3"/>
-    <rect x="68" y="218" width="18" height="18" rx="3"/>
-    <rect x="268" y="122" width="18" height="18" rx="3"/>
-    <rect x="298" y="122" width="18" height="18" rx="3"/>
-    <rect x="268" y="218" width="18" height="18" rx="3"/>
-    <rect x="298" y="218" width="18" height="18" rx="3"/>
-    <rect x="122" y="268" width="18" height="18" rx="3"/>
-    <rect x="150" y="268" width="18" height="18" rx="3"/>
-    <rect x="194" y="268" width="18" height="18" rx="3"/>
-    <rect x="222" y="268" width="18" height="18" rx="3"/>
-    <rect x="136" y="298" width="18" height="18" rx="3"/>
-    <rect x="180" y="298" width="18" height="18" rx="3"/>
-    <rect x="222" y="298" width="18" height="18" rx="3"/>
-    <rect x="268" y="268" width="22" height="22" rx="4"/>
-    <rect x="298" y="298" width="22" height="22" rx="4"/>
-    <rect x="268" y="298" width="22" height="22" rx="4"/>
-  </g>
-
-  <!-- Center label -->
-  <rect x="64" y="138" width="232" height="84" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="180" y="176" text-anchor="middle" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="22" font-weight="700" fill="#1E293B">CONTOH QRIS</text>
-  <text x="180" y="200" text-anchor="middle" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B">Ganti dengan QRIS Anda</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" width="336" height="336" shape-rendering="crispEdges" role="img" aria-label="Contoh Matriks QRIS Placeholder">
+  <rect width="21" height="21" fill="#FFFFFF"/>
+  <!-- Top-left finder pattern (7x7) -->
+  <path fill="#111111" d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2z"/>
+  <!-- Top-right finder pattern (7x7) -->
+  <path fill="#111111" d="M14 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2z"/>
+  <!-- Bottom-left finder pattern (7x7) -->
+  <path fill="#111111" d="M0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z"/>
+  <!-- Timing patterns -->
+  <path fill="#111111" d="M8 6h1v1H8V6zm2 0h1v1h-1V6zm2 0h1v1h-1V6zM6 8h1v1H6V8zm0 2h1v1H6v-1zm0 2h1v1H6v-1z"/>
+  <!-- Placeholder data modules (pure 1:1 black-and-white, border-radius: 0) -->
+  <path fill="#111111" d="M8 0h1v1H8V0zm2 0h2v1h-2V0zm1 2h2v1h-2V2zM8 3h2v1H8V3zm3 1h2v1h-2V4zM9 5h1v1H9V5zm3 0h1v1h-1V5zM0 8h2v1H0V8zm3 0h2v1H3V8zm5 0h2v2H8V8zm3 0h2v1h-2V8zm4 0h2v1h-2V8zm3 0h3v1h-3V8zM1 9h1v2H1V9zm3 1h1v1H4v-1zm6 0h3v1h-3v-1zm4 0h1v2h-1v-2zm2 0h2v1h-2v-1zm3 0h2v2h-2v-2zM0 11h1v2H0v-2zm2 0h2v2H2v-2zm6 0h1v2H8v-2zm2 1h2v1h-2v-1zm3-1h1v2h-1v-2zm3 1h2v1h-2v-1zM4 12h1v1H4v-1zm4 1h2v1H8v-1zm4 0h2v2h-2v-2zm3 0h2v1h-2v-1zm4 0h2v1h-2v-1zM8 14h1v2H8v-2zm2 0h1v1h-1v-1zm4 0h2v1h-2v-1zm3 0h1v2h-1v-2zm2 0h2v1h-2v-1zM9 16h2v1H9v-1zm3-1h1v2h-1v-2zm2 1h2v2h-2v-2zm4 0h3v1h-3v-1zM8 17h1v2H8v-2zm2 1h2v2h-2v-2zm3 0h1v1h-1v-1zm3 0h2v1h-2v-1zm3 0h2v2h-2v-2zM8 20h2v1H8v-1zm4 0h2v1h-2v-1zm3-1h2v2h-2v-2zm4 1h2v1h-2v-1z"/>
 </svg>

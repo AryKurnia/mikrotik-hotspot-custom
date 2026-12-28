@@ -127,49 +127,83 @@ function renderPayment(cfg) {
     // QRIS card & modal sync
     if (qrisContainer) {
         if (qris && qris.enabled !== false) {
-            var thumb = qris.thumbnailImage || qris.fullImage || "img/qris-example.svg";
-            var full = qris.fullImage || thumb;
-            var dlName = qris.downloadFilename || "qris.png";
+            var matrix = qris.displayMatrixImage || qris.thumbnailImage || qris.fullImage || "img/qris-example.svg";
+            var qrisLogo = qris.qrisLogoImage || "img/logo-qris.png";
+            var gpnLogo = qris.gpnLogoImage || "img/logo-gpn.png";
+            var full = qris.fullImage || matrix;
+            var dlName = qris.downloadFilename || "QRIS-Ikhwan-Net.png";
             var dlText = qris.downloadCta || "Unduh QRIS";
+            var zoomHint = qris.zoomHint || "Ketuk QR untuk perbesar";
             var merchant = qris.merchantName || "QRIS";
+            var nmid = qris.nmid || "";
+            var modalCfg = qris.modal || {};
+            var brandName = (cfg.brand && cfg.brand.name) ? String(cfg.brand.name).toUpperCase() : "IKHWAN.NET";
+            var modalBadgeText = modalCfg.badge || ("QRIS · " + brandName);
+            var modalHelperNote = modalCfg.helperNote || "Scan via semua E-Wallet & Mobile Banking, lalu kirim bukti bayar ke WA admin.";
+            var modalDlTextVal = modalCfg.downloadCta || "Unduh Poster QRIS";
+            var modalDismissVal = modalCfg.dismissHint || "Ketuk di luar kartu atau ikon × untuk menutup";
 
             qrisContainer.hidden = false;
             if (layoutEl) layoutEl.classList.remove("payment-layout--no-qris");
 
             qrisContainer.innerHTML =
                 '<div class="qris-card">' +
-                '<span class="qris-badge">' + escapeHtml(qris.badge || "QRIS") + "</span>" +
+                '<span class="qris-badge">' + escapeHtml(qris.badge || "QRIS · E-WALLET & BANK") + "</span>" +
                 '<p class="qris-subtitle">' + escapeHtml(qris.subtitle || "") + "</p>" +
-                '<button type="button" class="qris-frame" id="qris-zoom-btn" aria-label="Perbesar QRIS ' + escapeHtml(merchant) + '">' +
-                '<img class="qris-img" src="' + escapeHtml(thumb) + '" alt="QRIS ' + escapeHtml(merchant) + '" width="180" height="180">' +
-                '<span class="qris-zoom-hint">Tap untuk perbesar</span>' +
+                '<button type="button" class="qris-frame" id="qris-zoom-btn" data-qris-open aria-label="Perbesar QRIS ' + escapeHtml(merchant) + '">' +
+                '<span class="qris-brand-header">' +
+                '<img class="qris-logo-qris" src="' + escapeHtml(qrisLogo) + '" alt="QRIS — QR Code Standar Pembayaran Nasional" width="143" height="24">' +
+                '<img class="qris-logo-gpn" src="' + escapeHtml(gpnLogo) + '" alt="GPN" width="22" height="28">' +
+                "</span>" +
+                '<span class="qris-header-divider" aria-hidden="true"></span>' +
+                '<img class="qris-img" src="' + escapeHtml(matrix) + '" alt="QRIS ' + escapeHtml(merchant) + '" width="216" height="216">' +
+                "</button>" +
+                '<button type="button" class="qris-zoom-hint" data-qris-open>' +
+                '<svg class="qris-zoom-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M2 2H6.5V3.6H3.6V6.5H2V2ZM9.5 2H14V6.5H12.4V3.6H9.5V2ZM12.4 9.5H14V14H9.5V12.4H12.4V9.5ZM2 9.5H3.6V12.4H6.5V14H2V9.5Z"/></svg>' +
+                "<span>" + escapeHtml(zoomHint) + "</span>" +
                 "</button>" +
                 '<div class="qris-merchant">' +
                 '<span class="qris-merchant-name">' + escapeHtml(merchant) + "</span>" +
-                '<span class="qris-nmid">' + escapeHtml(qris.nmid || "") + "</span>" +
+                '<span class="qris-nmid">' + escapeHtml(nmid) + "</span>" +
                 "</div>" +
                 '<a href="' + escapeHtml(full) + '" download="' + escapeHtml(dlName) + '" class="btn-download-qris">' +
-                '<img src="img/download.svg" alt="" aria-hidden="true">' +
+                '<img src="img/download.svg" alt="" width="16" height="16" aria-hidden="true">' +
                 "<span>" + escapeHtml(dlText) + "</span>" +
                 "</a>" +
                 '<p class="qris-instruction">' + escapeHtml(qris.instruction || "") + "</p>" +
                 "</div>";
 
-            // Sinkronkan modal zoom QRIS
-            var modalTitle = document.getElementById("qris-modal-title");
+            // Sinkronkan modal zoom QRIS (display matriks bersih, download poster resmi utuh)
+            var modalBadge = document.getElementById("qris-modal-badge");
+            var modalLogoQris = document.getElementById("qris-modal-logo-qris");
+            var modalLogoGpn = document.getElementById("qris-modal-logo-gpn");
             var modalImg = document.getElementById("qris-modal-img");
+            var modalMerchant = document.getElementById("qris-modal-merchant");
+            var modalNmid = document.getElementById("qris-modal-nmid");
+            var modalNote = document.getElementById("qris-modal-note");
             var modalDl = document.getElementById("qris-modal-download");
             var modalDlText = document.getElementById("qris-modal-download-text");
-            if (modalTitle) modalTitle.textContent = "QRIS · " + merchant;
+            var modalDismiss = document.getElementById("qris-modal-dismiss");
+
+            if (modalBadge) modalBadge.textContent = modalBadgeText;
+            if (modalLogoQris) modalLogoQris.setAttribute("src", qrisLogo);
+            if (modalLogoGpn) modalLogoGpn.setAttribute("src", gpnLogo);
             if (modalImg) {
-                modalImg.setAttribute("src", full);
+                modalImg.setAttribute("src", matrix);
                 modalImg.setAttribute("alt", "QRIS " + merchant);
             }
+            if (modalMerchant) modalMerchant.textContent = merchant;
+            if (modalNmid) {
+                modalNmid.textContent = nmid;
+                modalNmid.hidden = !nmid;
+            }
+            if (modalNote) modalNote.textContent = modalHelperNote;
             if (modalDl) {
                 modalDl.setAttribute("href", full);
                 modalDl.setAttribute("download", dlName);
             }
-            if (modalDlText) modalDlText.textContent = dlText;
+            if (modalDlText) modalDlText.textContent = modalDlTextVal;
+            if (modalDismiss) modalDismiss.textContent = modalDismissVal;
         } else {
             qrisContainer.innerHTML = "";
             qrisContainer.hidden = true;
@@ -437,8 +471,10 @@ function initQrisModal() {
     if (!modal) return;
 
     var closeIcon = modal.querySelector(".qris-modal-close");
+    var lastTrigger = null;
 
-    function openModal() {
+    function openModal(triggerEl) {
+        lastTrigger = triggerEl || document.getElementById("qris-zoom-btn");
         modal.hidden = false;
         document.body.classList.add("modal-open");
         if (closeIcon) {
@@ -450,16 +486,15 @@ function initQrisModal() {
         if (modal.hidden) return;
         modal.hidden = true;
         document.body.classList.remove("modal-open");
-        var trigger = document.getElementById("qris-zoom-btn");
-        if (trigger) {
-            trigger.focus();
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+            lastTrigger.focus();
         }
     }
 
     document.addEventListener("click", function (e) {
-        var zoomBtn = e.target.closest ? e.target.closest("#qris-zoom-btn") : null;
-        if (zoomBtn) {
-            openModal();
+        var openTrigger = e.target.closest ? e.target.closest("[data-qris-open]") : null;
+        if (openTrigger) {
+            openModal(openTrigger);
             return;
         }
 

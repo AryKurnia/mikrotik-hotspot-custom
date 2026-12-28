@@ -4,11 +4,16 @@
 // Cara pakai:
 // 1. Salin file ini menjadi `js/config.js`
 // 2. Ubah seluruh data (paket, harga, rekening, WhatsApp, QRIS) sesuai usaha Anda
-// 3. Simpan gambar QRIS asli ke folder `img/` (mis. `img/qris-private.png`)
-//    File `js/config.js`, `dist/`, dan `img/qris-private*` otomatis diabaikan `.gitignore`.
+// 3. Simpan matriks QR bersih (`img/qris-matrix.png`) & poster QRIS resmi utuh
+//    (`img/qris-ary-dev.png` atau `img/qris-private.png`) ke folder `img/`.
+//    File `js/config.js`, `dist/`, `img/qris-matrix.png`, `img/qris-ary-dev*`,
+//    dan `img/qris-private*` otomatis diabaikan `.gitignore`.
 // ==========================================================================
 
 window.HOTSPOT_CONFIG = {
+    brand: {
+        name: "Ikhwan.Net"
+    },
     login: {
         // "userpass" = username & password terpisah
         // "voucher"  = mode 1-kode voucher (password otomatis sama dengan username)
@@ -52,7 +57,7 @@ window.HOTSPOT_CONFIG = {
             {
                 id: "kilat",
                 name: "Paket Kilat",
-                useCase: "Kerja remote",
+                useCase: "Kerja remote & banyak device",
                 speed: "10 Mbps",
                 quota: "Unlimited",
                 featured: false,
@@ -97,13 +102,22 @@ window.HOTSPOT_CONFIG = {
             enabled: true, // Ubah ke false jika QRIS sedang tidak aktif
             badge: "QRIS · E-WALLET & BANK",
             subtitle: "Scan via semua E-Wallet & Mobile Banking",
-            thumbnailImage: "img/qris-example.svg",
-            fullImage: "img/qris-example.svg",
-            downloadFilename: "qris-example.svg",
+            displayMatrixImage: "img/qris-example.svg", // Produksi: "img/qris-matrix.png" (matriks 1:1 bersih)
+            qrisLogoImage: "img/logo-qris.png",
+            gpnLogoImage: "img/logo-gpn.png",
+            fullImage: "img/qris-example.svg", // Produksi: "img/qris-ary-dev.png" (poster QRIS resmi untuk unduhan)
+            downloadFilename: "qris-example.svg", // Produksi: "QRIS-Ikhwan-Net.png"
+            zoomHint: "Ketuk QR untuk perbesar",
             merchantName: "NAMA MERCHANT ANDA",
             nmid: "NMID: ID0000000000000",
             downloadCta: "Unduh QRIS",
-            instruction: "Kirim bukti bayar ke WA admin untuk menerima username & password"
+            instruction: "Kirim bukti bayar ke WA admin untuk menerima username & password",
+            modal: {
+                badge: "QRIS · IKHWAN.NET",
+                helperNote: "Scan via semua E-Wallet & Mobile Banking, lalu kirim bukti bayar ke WA admin.",
+                downloadCta: "Unduh Poster QRIS",
+                dismissHint: "Ketuk di luar kartu atau ikon × untuk menutup"
+            }
         },
         transfers: [
             {
