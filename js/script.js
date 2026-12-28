@@ -372,8 +372,18 @@ function updateWhatsAppLinks(packageLabel) {
     var banner = document.getElementById("selected-package-banner");
     if (banner) {
         banner.innerHTML =
+            '<div class="selected-package-left">' +
+            '<span class="selected-package-check" aria-hidden="true">' +
+            '<svg viewBox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M6.2 12.6L2.4 8.8L3.8 7.4L6.2 9.8L12.2 3.8L13.6 5.2L6.2 12.6Z"/></svg>' +
+            "</span>" +
+            '<div class="selected-package-content">' +
             '<span class="selected-package-text">Paket dipilih: <strong>' + escapeHtml(packageLabel) + "</strong></span>" +
-            '<button type="button" class="selected-package-clear" data-clear-package aria-label="Hapus pilihan paket">&times;</button>';
+            '<span class="selected-package-hint">Siap dibayar · Pesan Chat WA otomatis terisi</span>' +
+            "</div>" +
+            "</div>" +
+            '<button type="button" class="selected-package-clear" data-clear-package aria-label="Hapus pilihan paket">' +
+            '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M3.4 2L8 6.6L12.6 2L14 3.4L9.4 8L14 12.6L12.6 14L8 9.4L3.4 14L2 12.6L6.6 8L2 3.4L3.4 2Z"/></svg>' +
+            "</button>";
         banner.hidden = false;
     }
 }

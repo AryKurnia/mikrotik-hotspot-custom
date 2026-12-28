@@ -4,6 +4,9 @@ js/config.js
 # Output build siap upload ke MikroTik
 dist/
 
+# Panduan agen lokal (berisi path/preferensi mesin lokal, jangan publish ke GitHub)
+AGENTS.md
+
 # Gambar QRIS produksi (jangan commit ke repo publik)
 img/qris-matrix.png
 img/qris-ary-dev.png
