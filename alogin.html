@@ -21,19 +21,27 @@
 
 <body onLoad="startClock()">
     <div class="page-center">
-        <div class="wrap wrap--card animated fadeIn">
-            <div class="brand-logo">
-                <img class="brand-emblem brand-emblem--on-dark" src="img/emblem-white.png" alt="Logo Ikhwan.Net" width="40" height="48">
-                <img class="brand-emblem brand-emblem--on-light" src="img/emblem-dark.png" alt="Logo Ikhwan.Net" width="40" height="48">
-                <div class="brand-text">
-                    <span class="brand-name">Ikhwan.Net</span>
-                    <span class="brand-tagline">Jembatan Digital untuk Semua</span>
-                </div>
+        <div class="brand-logo">
+            <img class="brand-emblem brand-emblem--on-dark" src="img/emblem-white.svg" alt="Logo Ikhwan.Net" width="40" height="48">
+            <img class="brand-emblem brand-emblem--on-light" src="img/emblem-dark.svg" alt="Logo Ikhwan.Net" width="40" height="48">
+            <div class="brand-text">
+                <span class="brand-name">Ikhwan.Net</span>
+                <span class="brand-tagline">Jembatan Digital untuk Semua</span>
             </div>
-
-            <h1>Kamu telah login dan mendapat akses internet</h1>
-            <p class="info">Jika tidak terjadi apa-apa, click <a href="$(link-redirect)">disini</a></p>
         </div>
+
+        <main class="glass-card animated fadeIn">
+            <span class="status-pill status-pill--success">
+                <span class="status-pill-dot" aria-hidden="true"></span>
+                <span>Login Berhasil</span>
+            </span>
+
+            <h1>Kamu telah terhubung ke internet</h1>
+            <p class="info">Halaman akan dialihkan otomatis dalam beberapa detik.</p>
+            <a href="$(link-redirect)" class="btn-primary">Lanjut ke Internet</a>
+        </main>
+
+        <p class="bt">Powered by <a href="https://arykurnia.my.id" target="_blank" rel="noopener noreferrer">Ary Kurnia</a></p>
     </div>
 </body>
 

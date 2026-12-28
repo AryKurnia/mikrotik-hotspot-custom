@@ -233,6 +233,49 @@
   --cta-bg-hover: rgba(0, 0, 0, 0.58);
   --cta-border: rgba(255, 255, 255, 0.15);
   --cta-text: #ffffff;
+
+  /* Style v2 — Secondary Pages (Glass Card, StatusPill, SessionHighlight, Details Panel) */
+  --bg-glass-card: rgba(255, 255, 255, 0.07);
+  --border-glass-card: rgba(255, 255, 255, 0.14);
+  --shadow-glass-card: 0 8px 32px 0 rgba(0, 0, 0, 0.20);
+
+  --pill-success-bg: rgba(22, 128, 60, 0.22);
+  --pill-success-border: rgba(37, 211, 102, 0.30);
+  --pill-success-dot: #25d366;
+  --pill-success-text: #a7f3c0;
+
+  --pill-neutral-bg: rgba(215, 116, 35, 0.18);
+  --pill-neutral-border: rgba(215, 116, 35, 0.40);
+  --pill-neutral-dot: #f5a65b;
+  --pill-neutral-text: #ffffff;
+
+  --pill-danger-bg: rgba(255, 162, 166, 0.12);
+  --pill-danger-border: rgba(255, 162, 166, 0.35);
+  --pill-danger-dot: #ffa2a6;
+  --pill-danger-text: #ffa2a6;
+
+  --pill-brand-bg: rgba(117, 86, 240, 0.22);
+  --pill-brand-border: rgba(152, 122, 241, 0.40);
+  --pill-brand-dot: #987af1;
+  --pill-brand-text: #ffffff;
+
+  --bg-highlight: rgba(0, 0, 0, 0.20);
+  --border-highlight: rgba(255, 255, 255, 0.10);
+  --border-highlight-divider: rgba(255, 255, 255, 0.10);
+  --text-highlight-label: #ccd6dd;
+  --text-highlight-value: #ffffff;
+  --text-highlight-accent: #a7f3c0;
+
+  --bg-details-panel: rgba(0, 0, 0, 0.15);
+  --border-details-panel: rgba(255, 255, 255, 0.08);
+  --border-stat-row: rgba(255, 255, 255, 0.10);
+
+  /* Footer / DevPromo */
+  --border-footer-divider: rgba(255, 255, 255, 0.08);
+  --color-dev-mark: #ffffff;
+  --text-dev-title: #e6ecf0;
+  --text-dev-services: rgba(255, 255, 255, 0.60);
+  --text-dev-cta: #ffffff;
 }
 
 /* Semantic Theme — Lite (body.lite) */
@@ -304,6 +347,49 @@ body.lite {
   --cta-bg-hover: #34345c;
   --cta-border: #21213b;
   --cta-text: #ffffff;
+
+  /* Style v2 — Secondary Pages (Lite) */
+  --bg-glass-card: #f6f7fa;
+  --border-glass-card: #e2e6ee;
+  --shadow-glass-card: 0 8px 24px 0 rgba(15, 23, 42, 0.06);
+
+  --pill-success-bg: #e8f8ee;
+  --pill-success-border: #bce7cb;
+  --pill-success-dot: #16803c;
+  --pill-success-text: #14532d;
+
+  --pill-neutral-bg: #fff4e8;
+  --pill-neutral-border: #f5cfa8;
+  --pill-neutral-dot: #c25e00;
+  --pill-neutral-text: #7c3a00;
+
+  --pill-danger-bg: #fef2f2;
+  --pill-danger-border: #fecaca;
+  --pill-danger-dot: #c92a32;
+  --pill-danger-text: #991b1b;
+
+  --pill-brand-bg: #f3f0ff;
+  --pill-brand-border: #d5ccfa;
+  --pill-brand-dot: #5b42d6;
+  --pill-brand-text: #3b2899;
+
+  --bg-highlight: #ffffff;
+  --border-highlight: #e2e6ee;
+  --border-highlight-divider: #e6e6e6;
+  --text-highlight-label: #596573;
+  --text-highlight-value: #222222;
+  --text-highlight-accent: #16803c;
+
+  --bg-details-panel: #ffffff;
+  --border-details-panel: #e2e6ee;
+  --border-stat-row: #e6e6e6;
+
+  /* Footer / DevPromo (Lite) */
+  --border-footer-divider: #e6e6e6;
+  --color-dev-mark: #444444;
+  --text-dev-title: #222222;
+  --text-dev-services: #596573;
+  --text-dev-cta: #5b42d6;
 }
 
 /* Semantic Theme — Dark (body.dark) */
@@ -368,6 +454,49 @@ body.dark {
   --cta-bg-hover: #b92f35;
   --cta-border: #dc3a41;
   --cta-text: #ffffff;
+
+  /* Style v2 — Secondary Pages (Dark) */
+  --bg-glass-card: #2a2a2a;
+  --border-glass-card: #505050;
+  --shadow-glass-card: 0 8px 24px 0 rgba(0, 0, 0, 0.30);
+
+  --pill-success-bg: rgba(22, 128, 60, 0.22);
+  --pill-success-border: rgba(37, 211, 102, 0.30);
+  --pill-success-dot: #25d366;
+  --pill-success-text: #a7f3c0;
+
+  --pill-neutral-bg: rgba(215, 116, 35, 0.18);
+  --pill-neutral-border: rgba(215, 116, 35, 0.40);
+  --pill-neutral-dot: #f5a65b;
+  --pill-neutral-text: #ffffff;
+
+  --pill-danger-bg: rgba(255, 162, 166, 0.12);
+  --pill-danger-border: rgba(255, 162, 166, 0.35);
+  --pill-danger-dot: #ffa2a6;
+  --pill-danger-text: #ffa2a6;
+
+  --pill-brand-bg: rgba(117, 86, 240, 0.22);
+  --pill-brand-border: rgba(152, 122, 241, 0.40);
+  --pill-brand-dot: #987af1;
+  --pill-brand-text: #ffffff;
+
+  --bg-highlight: #222222;
+  --border-highlight: #444444;
+  --border-highlight-divider: #444444;
+  --text-highlight-label: #ccd6dd;
+  --text-highlight-value: #ffffff;
+  --text-highlight-accent: #a7f3c0;
+
+  --bg-details-panel: #222222;
+  --border-details-panel: #444444;
+  --border-stat-row: rgba(255, 255, 255, 0.10);
+
+  /* Footer / DevPromo (Dark) */
+  --border-footer-divider: rgba(255, 255, 255, 0.08);
+  --color-dev-mark: #ffffff;
+  --text-dev-title: #e6ecf0;
+  --text-dev-services: rgba(255, 255, 255, 0.60);
+  --text-dev-cta: #ffffff;
 }
 
 /* ==========================================================================
@@ -517,9 +646,19 @@ button, input {
 .page-center {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 20px;
+  gap: 20px;
+  padding: 32px 20px;
+}
+
+.page-center > .brand-logo {
+  margin: 0;
+}
+
+.page-center > .bt {
+  margin: 0;
 }
 
 .wrap {
@@ -529,20 +668,169 @@ button, input {
   text-align: center;
 }
 
-.wrap--card {
-  padding: 8px 0;
+/* Unified Glass Card (Style v2 — Secondary Pages) */
+.glass-card {
+  width: 100%;
+  max-width: 350px;
+  padding: 24px;
+  border-radius: var(--radius-sheet);
+  background: var(--bg-glass-card);
+  border: 1px solid var(--border-glass-card);
+  box-shadow: var(--shadow-glass-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.glass-card h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.glass-card p.info {
+  margin: 0;
+  width: 100%;
+  color: var(--text-secondary);
+}
+
+.glass-card p.info.alert {
+  color: var(--text-alert);
+}
+
+.glass-card form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
 @media (min-width: 768px) {
-  .wrap--card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-card);
-    border-radius: var(--radius-sheet);
-    padding: 36px 32px;
+  .glass-card {
+    max-width: 410px;
+    padding: 32px;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    box-shadow: var(--shadow-glass);
   }
+}
+
+/* Component: Badge / StatusPill (Style v2 — 4 Semantic Tones) */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.status-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-pill--success {
+  background: var(--pill-success-bg);
+  border: 1px solid var(--pill-success-border);
+  color: var(--pill-success-text);
+}
+
+.status-pill--success .status-pill-dot {
+  background: var(--pill-success-dot);
+}
+
+.status-pill--neutral {
+  background: var(--pill-neutral-bg);
+  border: 1px solid var(--pill-neutral-border);
+  color: var(--pill-neutral-text);
+}
+
+.status-pill--neutral .status-pill-dot {
+  background: var(--pill-neutral-dot);
+}
+
+.status-pill--danger {
+  background: var(--pill-danger-bg);
+  border: 1px solid var(--pill-danger-border);
+  color: var(--pill-danger-text);
+}
+
+.status-pill--danger .status-pill-dot {
+  background: var(--pill-danger-dot);
+}
+
+.status-pill--brand {
+  background: var(--pill-brand-bg);
+  border: 1px solid var(--pill-brand-border);
+  color: var(--pill-brand-text);
+}
+
+.status-pill--brand .status-pill-dot {
+  background: var(--pill-brand-dot);
+}
+
+/* Component: Card / SessionHighlight (status.html) */
+.session-highlight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-card);
+  background: var(--bg-highlight);
+  border: 1px solid var(--border-highlight);
+}
+
+.session-metric {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.session-metric-label {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--text-highlight-label);
+}
+
+.session-metric-value {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-highlight-value);
+}
+
+.session-metric-value--accent {
+  color: var(--text-highlight-accent);
+}
+
+.session-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border-highlight-divider);
+  flex-shrink: 0;
+}
+
+/* Nested Details Panel (status.html & logout.html) */
+.details-panel {
+  width: 100%;
+  padding: 4px 12px;
+  border-radius: var(--radius-card);
+  background: var(--bg-details-panel);
+  border: 1px solid var(--border-details-panel);
 }
 
 /* ==========================================================================
@@ -2074,6 +2362,84 @@ body.modal-open {
 }
 
 /* ==========================================================================
+   Component: Footer / DevPromo (Sederhana tanpa box/frame)
+   ========================================================================== */
+.dev-promo-section[hidden] {
+  display: none;
+}
+
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-footer-divider);
+  margin: 22px 0 16px;
+}
+
+.dev-promo-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.dev-promo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.dev-promo-mark {
+  width: 24px;
+  height: 24px;
+  color: var(--color-dev-mark);
+  display: block;
+  flex-shrink: 0;
+}
+
+.dev-promo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.dev-promo-title {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--text-dev-title);
+}
+
+.dev-promo-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.dev-promo-services {
+  font-weight: 400;
+  color: var(--text-dev-services);
+}
+
+.dev-promo-cta {
+  font-weight: 600;
+  color: var(--text-dev-cta);
+  text-decoration: none;
+}
+
+.dev-promo-cta:hover,
+.dev-promo-cta:focus-visible {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+.bt--footer {
+  margin-top: 14px;
+}
+
+/* ==========================================================================
    Component: Table / StatRow (status.html & logout.html)
    ========================================================================== */
 table.stat-table {
@@ -2083,9 +2449,13 @@ table.stat-table {
   text-align: left;
 }
 
+.details-panel table.stat-table {
+  margin-bottom: 0;
+}
+
 table.stat-table tr td {
-  padding: 10px 4px;
-  border-bottom: 1px solid var(--border-divider);
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--border-stat-row);
   font-size: 13px;
   line-height: 18px;
   color: var(--text-primary);

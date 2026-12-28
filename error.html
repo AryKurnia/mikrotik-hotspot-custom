@@ -12,21 +12,28 @@
 
 <body>
     <div class="page-center">
-        <div class="wrap wrap--card animated fadeIn">
-            <div class="brand-logo">
-                <img class="brand-emblem brand-emblem--on-dark" src="img/emblem-white.png" alt="Logo Ikhwan.Net" width="40" height="48">
-                <img class="brand-emblem brand-emblem--on-light" src="img/emblem-dark.png" alt="Logo Ikhwan.Net" width="40" height="48">
-                <div class="brand-text">
-                    <span class="brand-name">Ikhwan.Net</span>
-                    <span class="brand-tagline">Jembatan Digital untuk Semua</span>
-                </div>
+        <div class="brand-logo">
+            <img class="brand-emblem brand-emblem--on-dark" src="img/emblem-white.svg" alt="Logo Ikhwan.Net" width="40" height="48">
+            <img class="brand-emblem brand-emblem--on-light" src="img/emblem-dark.svg" alt="Logo Ikhwan.Net" width="40" height="48">
+            <div class="brand-text">
+                <span class="brand-name">Ikhwan.Net</span>
+                <span class="brand-tagline">Jembatan Digital untuk Semua</span>
             </div>
+        </div>
+
+        <main class="glass-card animated fadeIn">
+            <span class="status-pill status-pill--danger">
+                <span class="status-pill-dot" aria-hidden="true"></span>
+                <span>Gangguan Koneksi</span>
+            </span>
 
             <h1>Hotspot error</h1>
             <p class="info alert">$(error)</p>
-            <p class="error-link">Log in page: <a href="$(link-login)">$(link-login)</a></p>
+            <p class="info">Silakan kembali ke login atau hubungi admin WA jika kendala berlanjut.</p>
             <a href="$(link-login)" class="btn-primary">Kembali ke Login</a>
-        </div>
+        </main>
+
+        <p class="bt">Powered by <a href="https://arykurnia.my.id" target="_blank" rel="noopener noreferrer">Ary Kurnia</a></p>
     </div>
 
     <script src="js/errorMap.js"></script>

@@ -257,6 +257,40 @@ function renderPayment(cfg) {
     }
 }
 
+// Render Footer / DevPromo (konfigurabel via brand.devPromo)
+function renderDevPromo(cfg) {
+    var section = document.getElementById("dev-promo-section");
+    if (!section) return;
+
+    var brand = (cfg && cfg.brand) || {};
+    var promo = brand.devPromo;
+    if (promo && promo.enabled === false) {
+        section.hidden = true;
+        return;
+    }
+
+    section.hidden = false;
+    if (!promo) return;
+
+    var titleEl = document.getElementById("dev-promo-title");
+    var servicesEl = document.getElementById("dev-promo-services");
+    var ctaEl = document.getElementById("dev-promo-cta");
+
+    if (titleEl && promo.title) {
+        titleEl.textContent = promo.title;
+    }
+    if (servicesEl && promo.services) {
+        servicesEl.textContent = promo.services;
+    }
+    if (ctaEl) {
+        if (promo.ctaLabel) {
+            ctaEl.textContent = promo.ctaLabel;
+        }
+        var url = promo.ctaUrl || brand.creditUrl || "https://arykurnia.my.id";
+        ctaEl.setAttribute("href", url);
+    }
+}
+
 // Fallback aman jika js/config.js belum dibuat (login MikroTik tetap berjalan)
 function renderMissingConfigNotice() {
     var container = document.getElementById("voucher-tiers");
@@ -528,6 +562,7 @@ if (hotspotConfig) {
     renderVoucherTiers(hotspotConfig);
     renderSubscriptions(hotspotConfig);
     renderPayment(hotspotConfig);
+    renderDevPromo(hotspotConfig);
 } else {
     renderMissingConfigNotice();
 }

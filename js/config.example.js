@@ -12,7 +12,15 @@
 
 window.HOTSPOT_CONFIG = {
     brand: {
-        name: "Ikhwan.Net"
+        name: "Ikhwan.Net",
+        creditUrl: "https://arykurnia.my.id",
+        devPromo: {
+            enabled: true, // Ubah ke false jika ingin menyembunyikan promo IT di footer
+            title: "Butuh bantuan seputar IT?",
+            services: "Pembuatan web & jaringan",
+            ctaLabel: "· Hubungi ›",
+            ctaUrl: "https://arykurnia.my.id"
+        }
     },
     login: {
         // "userpass" = username & password terpisah
